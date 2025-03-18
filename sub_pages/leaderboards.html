@@ -6,7 +6,9 @@
     <title>Study2Go</title>
     <link rel="stylesheet" href="../home_page.css">
     <link rel="stylesheet" href="/sub_pages/sub_pages.css">
-</head>
+    <link rel="stylesheet" href="/sub_pages/leaderboard.css">
+
+ </head>
 <body>
     <header>
         <nav class="navbar">
@@ -22,20 +24,22 @@
         </nav>
     </header>
     <main>
-        <p>This is the leaderboard page. Need to do this dynamically.</p>
-        <h1>Leaderboard</h1>
-        <table id="leaderboard-table">
-            <thead>
-                <tr>
-                    <th>Rank</th>
-                    <th>Username</th>
-                    <th>Total Study Time (seconds)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- Leaderboard data will be populated here -->
-            </tbody>
-        </table>
+        <div class="leaderboard-container">
+            <h1 id="heading">Leaderboard</h1>
+            <table id="leaderboard-table">
+                <thead class="table-head">
+                    <tr>
+                        <th>Rank</th>
+                        <th>Username</th>
+                        <th>Total Study Time (seconds)</th>
+                    </tr>
+                </thead>
+                <tbody class="table-body">
+                    <!-- Leaderboard data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+        
     </main>
     <script src="leaderboard.js"></script>
 </body>
