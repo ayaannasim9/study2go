@@ -1,14 +1,11 @@
-console.log("hello")
-document.getElementById('loginForm').addEventListener('submit', async function(e) {
+document.getElementById('login-form').addEventListener('submit', async function(e) {
   e.preventDefault(); // Prevent form submission
 
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
 
-  console.log("Form submitted with:", { username, password });  // Log the data
-
   try {
-    const response = await fetch('/api/auth/login', {
+    const response = await fetch('/auth/login', {  // Ensure this matches your backend route
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -16,11 +13,13 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
       body: JSON.stringify({ username, password }),
     });
 
-    const data = await response.json();
+    const data = await response.json();  // Get the response as JSON
+
+    console.log("Server Response:", data);  // Debug the server response
 
     if (response.ok) {
       console.log("User logged in or auto-registered successfully!");
-      console.log("Response data:", data);  // Log the response data
+      console.log(data);  // Check the data returned from the server
     } else {
       console.error("Error:", data.message);
     }
