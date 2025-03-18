@@ -6,6 +6,7 @@
     <title>Study2Go</title>
     <link rel="stylesheet" href="../home_page.css">
     <link rel="stylesheet" href="sub_pages.css">
+    <link rel="stylesheet" href="tasks.css">
 </head>
 <body>
     <header>
@@ -21,13 +22,15 @@
         </nav>
     </header>
     <main>
-        <p>This is the tasks page</p>
-        <h2>Tasks</h2>
-        <input type="text" id="taskInput" placeholder="Enter task">
-        <button id="addTask">Add Task</button>
+        <div class="task-container">
+            <h2>Tasks</h2>
+            <input type="text" id="taskInput" placeholder="Enter task">
+            <button id="addTask">Add Task</button>
 
-        <ul id="taskList"></ul>
+            <ul id="taskList"></ul>
 
+            
+        </div>
         <script src="tasks.js"></script>
     </main>
 </body>

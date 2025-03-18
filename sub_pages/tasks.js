@@ -51,7 +51,7 @@ async function loadTasks() {
       const li = document.createElement("li");
       li.innerHTML = `
         ${task.title} ${task.completed ? "(Completed)" : ""}
-        ${!task.completed ? `<button onclick="completeTask('${task._id}')">Complete</button>` : ""}
+        ${!task.completed ? `<button class="complete-btn" onclick="completeTask('${task._id}')">Complete</button>` : ""}
       `;
       taskList.appendChild(li);
     });
