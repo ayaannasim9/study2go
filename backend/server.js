@@ -1,0 +1,31 @@
+const express = require('express');
+const path = require('path');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const authRoutes = require('./routes/auth');  // Import the auth.js routes file
+
+dotenv.config(); // Load environment variables
+
+const app = express();
+app.use(express.json());  // Make sure you're using express.json() to parse JSON in the body
+
+// Serve static files from the 'login' directory
+app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 'login' folder accessible to the frontend
+
+// Use the authentication routes
+app.use('/auth', authRoutes);  // Now all routes defined in auth.js will be prefixed with '/auth'
+
+// Your MongoDB connection
+const mongoURI = process.env.MONGO_URI;
+mongoose.connect(mongoURI)
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error("Error connecting to MongoDB:", err));
+
+// Serve the login page on the root route
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'login', 'index.html'));  // Serve the login page
+});
+
+// Start the server
+const PORT = 5001;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
