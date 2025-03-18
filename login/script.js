@@ -22,6 +22,7 @@ document.getElementById('login-form').addEventListener('submit', async function 
       // Clear the input fields after successful login
       document.getElementById('username').value = '';
       document.getElementById('password').value = '';
+      window.location.href = "/home";
     } else {
       console.error("Error:", data.message);
       document.getElementById('error-message').innerText = data.message || 'An error occurred.';

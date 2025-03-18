@@ -11,6 +11,9 @@ app.use(express.json());  // Make sure you're using express.json() to parse JSON
 
 // Serve static files from the 'login' directory
 app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 'login' folder accessible to the frontend
+app.use(express.static(path.join(__dirname,'..','home')));
+app.use(express.static(path.join(__dirname,'..','sub_pages')));
+
 
 // Use the authentication routes
 app.use('/auth', authRoutes);  // Now all routes defined in auth.js will be prefixed with '/auth'
@@ -24,6 +27,11 @@ mongoose.connect(mongoURI)
 // Serve the login page on the root route
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'login', 'index.html'));  // Serve the login page
+});
+
+//serve the homepage i believe
+app.get('/home', (req, res) => {
+  res.sendFile(path.join(__dirname, '../home/home_page.html'));
 });
 
 // Start the server
