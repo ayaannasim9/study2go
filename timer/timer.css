@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    /* box-sizing: border-box; */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #4caf50;
+    padding: 1rem 2rem;
+    color: white;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar ul li {
+    position: relative;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #d4edda;
+}
+
+a{
+    color: white;
+    text-decoration: none;
+}
+a:link{
+    color:white
+    
+}
+a:visited{
+    color: white;
+}
+a:hover{
+    color: #d4edda;
+}
+
+
+main {
+    height: 80vh;
+    /* border: black solid; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-container {
+    /* border: solid black; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    padding: 20px;  /* Add some padding instead of height */
+}
+
+.timer {
+    display: flex;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Adds space between buttons */
+    margin-top: 10px; /* Reduce space between timer and buttons */
+}
+
+.button-container button {
+    font-size: 24px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+button{
+    background-color: #E0E0E0; 
+    /* background-color: #c8e6c9;  */
+    background-color: #B2DDB3;
+    /* background-color: #868686;  
+    background-color: #e8f5e9; */
+    /* background-color: #a5d6a7; */
+    border-radius: 10%;
+    border: none;
+}
