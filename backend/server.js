@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');  // Import the auth.js routes file
 const timerRoutes = require('./routes/timer');  // Import the new timer.js routes file
+const leaderboardRoute = require('./routes/leaderboard');
 
 
 dotenv.config(); // Load environment variables
@@ -18,6 +19,7 @@ app.use('/sub_pages',express.static(path.join(__dirname,'..','sub_pages')));
 app.use('/timer',express.static(path.join(__dirname,'..','timer')))
 app.use("/tasks", require("./routes/tasks")); // Task routes
 app.use('/timer', timerRoutes);  // Add this line to use the new timer routes
+app.use('/leaderboard', leaderboardRoute);  // Attach the leaderboard route
 
 
 
@@ -53,6 +55,10 @@ app.get('sub_pages/:page',(req,res)=>{
 app.get('/timer',(req,res)=>{
   res.sendFile(path.join(__dirname,'../timer/timer.html'));
 })
+
+app.get('/leaderboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'sub_pages', 'leaderboard.html'));
+});
 
 // Start the server
 const PORT = 5001;
