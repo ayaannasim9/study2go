@@ -6,6 +6,7 @@
     <title>Study2Go</title>
     <link rel="stylesheet" href="../home_page.css">
     <link rel="stylesheet" href="sub_pages.css">
+    <link rel="stylesheet" href="subjects.css">
 </head>
 <body>
     <header>
@@ -22,7 +23,16 @@
         </nav>
     </header>
     <main>
-        <p>This is the subjects page.</p>
+        <h1 class="heading">My Notes</h1>
+        <div id="note-form">
+            <input type="text" id="note-title" placeholder="Title">
+            <textarea id="note-content" placeholder="Write your note here..."></textarea>
+            <button onclick="saveNote()">Save Note</button>
+        </div>
+
+        <h2>Saved Notes</h2>
+        <div id="notes-container"></div>
     </main>
+    <script src="subjects.js"></script>
 </body>
 </html>
