@@ -38,8 +38,38 @@ function stopTimer() {
 function resetTimer() {
     running = false;
     cancelAnimationFrame(timer);
+    const timeInSeconds=Math.floor(elapsedTime/1000);
     elapsedTime = 0;
     updateDisplay();
+
+    const userId = localStorage.getItem("userId");
+    if (!userId) {
+        alert("Please log in again.");
+        return;
+    }
+
+    // Send the timer data to the backend
+    fetch("/timer/save-time", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            userId: userId,
+            timeData: [timeInSeconds], // Send the time as an array
+        }),
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message === "Timer data saved successfully.") {
+            console.log("Timer data saved:", data);
+        } else {
+            console.error("Error saving timer data:", data.message);
+        }
+    })
+    .catch(error => {
+        console.error("An error occurred while saving timer data:", error);
+    });
 }
 
 // Attach event listeners to buttons

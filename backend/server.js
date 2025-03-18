@@ -3,6 +3,8 @@ const path = require('path');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');  // Import the auth.js routes file
+const timerRoutes = require('./routes/timer');  // Import the new timer.js routes file
+
 
 dotenv.config(); // Load environment variables
 
@@ -15,6 +17,8 @@ app.use(express.static(path.join(__dirname,'..','home')));
 app.use('/sub_pages',express.static(path.join(__dirname,'..','sub_pages')));
 app.use('/timer',express.static(path.join(__dirname,'..','timer')))
 app.use("/tasks", require("./routes/tasks")); // Task routes
+app.use('/timer', timerRoutes);  // Add this line to use the new timer routes
+
 
 
 // Use the authentication routes
