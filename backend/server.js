@@ -14,6 +14,7 @@ app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 
 app.use(express.static(path.join(__dirname,'..','home')));
 app.use('/sub_pages',express.static(path.join(__dirname,'..','sub_pages')));
 app.use('/timer',express.static(path.join(__dirname,'..','timer')))
+app.use("/tasks", require("./routes/tasks")); // Task routes
 
 
 // Use the authentication routes
