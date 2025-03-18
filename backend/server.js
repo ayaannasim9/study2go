@@ -5,6 +5,7 @@ const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');  // Import the auth.js routes file
 const timerRoutes = require('./routes/timer');  // Import the new timer.js routes file
 const leaderboardRoute = require('./routes/leaderboard');
+const notesRoute = require("./routes/notes"); // Import notes routes
 
 
 dotenv.config(); // Load environment variables
@@ -20,6 +21,7 @@ app.use('/timer',express.static(path.join(__dirname,'..','timer')))
 app.use("/tasks", require("./routes/tasks")); // Task routes
 app.use('/timer', timerRoutes);  // Add this line to use the new timer routes
 app.use('/leaderboard', leaderboardRoute);  // Attach the leaderboard route
+app.use("/notes", notesRoute); // Use the notes route
 
 
 
@@ -58,6 +60,10 @@ app.get('/timer',(req,res)=>{
 
 app.get('/leaderboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'sub_pages', 'leaderboard.html'));
+});
+
+app.get("/notes", (req, res) => {
+  res.sendFile(path.join(__dirname, "sub_pages", "subjects.html"));
 });
 
 // Start the server
