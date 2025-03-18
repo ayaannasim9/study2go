@@ -26,7 +26,7 @@
     background-color: #4CAF50; /* Matches the green from your navbar */
     color: white;
     padding: 12px 15px;
-    text-align: left;
+    text-align: center; /* Keeping headers left-aligned for now */
     font-weight: bold;
 }
 
@@ -35,10 +35,10 @@
     border-bottom: 1px solid #ddd; /* Light gray separator between rows */
 }
 
-/* Style the table cells */
+/* Style the table cells - Updated to center-align content */
 .table-body td {
     padding: 12px 15px;
-    text-align: left;
+    text-align: center; /* Changed from left to center */
     color: #333;
 }
 
