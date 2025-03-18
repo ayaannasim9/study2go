@@ -13,6 +13,7 @@ app.use(express.json());  // Make sure you're using express.json() to parse JSON
 app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 'login' folder accessible to the frontend
 app.use(express.static(path.join(__dirname,'..','home')));
 app.use('/sub_pages',express.static(path.join(__dirname,'..','sub_pages')));
+app.use('/timer',express.static(path.join(__dirname,'..','timer')))
 
 
 // Use the authentication routes
@@ -42,6 +43,10 @@ app.get('sub_pages/:page',(req,res)=>{
       res.status(404).send("Page not Found");
     }
   })
+})
+
+app.get('/timer',(req,res)=>{
+  res.sendFile(path.join(__dirname,'../timer/timer.html'));
 })
 
 // Start the server
