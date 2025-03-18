@@ -12,7 +12,7 @@ app.use(express.json());  // Make sure you're using express.json() to parse JSON
 // Serve static files from the 'login' directory
 app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 'login' folder accessible to the frontend
 app.use(express.static(path.join(__dirname,'..','home')));
-app.use(express.static(path.join(__dirname,'..','sub_pages')));
+app.use('/sub_pages',express.static(path.join(__dirname,'..','sub_pages')));
 
 
 // Use the authentication routes
@@ -33,6 +33,16 @@ app.get("/", (req, res) => {
 app.get('/home', (req, res) => {
   res.sendFile(path.join(__dirname, '../home/home_page.html'));
 });
+
+app.get('sub_pages/:page',(req,res)=>{
+  const page=req.params.page;
+  const filePath=path.join(__dirname,'..','sub_pages',`${page}.html`)
+  res.sendFile(filePath,(err)=>{
+    if(err){
+      res.status(404).send("Page not Found");
+    }
+  })
+})
 
 // Start the server
 const PORT = 5001;
