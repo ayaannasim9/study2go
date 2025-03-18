@@ -4,29 +4,40 @@ const Task = require("../models/Task");
 const router = express.Router();
 
 // ✅ Create Task
+
+// ✅ Create Task
 router.post("/add", async (req, res) => {
   try {
-    const { title } = req.body;
-    if (!title) {
-      return res.status(400).json({ message: "Task title is required" });
+    console.log("Received task data:", req.body); // Debugging log
+
+    const { title, userId } = req.body;
+    if (!title || !userId) {
+      console.error("Missing title or userId"); // Debugging log
+      return res.status(400).json({ message: "Missing title or userId" });
     }
 
-    const newTask = new Task({ title });
+    const newTask = new Task({ userId, title });
     await newTask.save();
     res.json(newTask);
   } catch (err) {
-    console.error(err);
+    console.error("Error in /tasks/add:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-// 📌 Get All Tasks
+module.exports = router;
+
+
+// 📌 Get User's Tasks
 router.get("/", async (req, res) => {
   try {
-    const tasks = await Task.find();
+    const userId = req.query.userId; // ✅ Get userId from query params
+    if (!userId) return res.status(400).json({ message: "Missing userId" });
+
+    const tasks = await Task.find({ userId });
     res.json(tasks);
   } catch (err) {
-    console.error(err);
+    console.error("Error in /tasks:", err);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -41,7 +52,7 @@ router.put("/complete/:id", async (req, res) => {
     await task.save();
     res.json(task);
   } catch (err) {
-    console.error(err);
+    console.error("Error in /tasks/complete:", err);
     res.status(500).json({ message: "Server error" });
   }
 });

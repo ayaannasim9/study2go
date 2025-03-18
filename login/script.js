@@ -1,5 +1,5 @@
 document.getElementById('login-form').addEventListener('submit', async function (e) {
-  e.preventDefault(); // Prevent form submission
+  e.preventDefault();
 
   const username = document.getElementById('username').value;
   const password = document.getElementById('password').value;
@@ -7,25 +7,25 @@ document.getElementById('login-form').addEventListener('submit', async function 
   try {
     const response = await fetch('/auth/login', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
     });
 
     const data = await response.json();
+    console.log("Login response:", data); // Debugging log
 
     if (response.ok) {
-      console.log("User logged in or auto-registered successfully!");
-      console.log(data); // Check the data returned from the server
+      if (data.user && data.user.id) {
+        localStorage.setItem('userId', data.user.id);  // ✅ Store userId
+        localStorage.setItem('token', data.token);     // ✅ Store JWT token
+        console.log("Stored userId:", localStorage.getItem("userId")); // Debugging log
+      } else {
+        console.error("No userId returned from server");
+      }
 
-      // Clear the input fields after successful login
-      document.getElementById('username').value = '';
-      document.getElementById('password').value = '';
-      window.location.href = "/home";
+      window.location.href = "/home"; // Redirect to home page
     } else {
-      console.error("Error:", data.message);
-      document.getElementById('error-message').innerText = data.message || 'An error occurred.';
+      document.getElementById('error-message').innerText = data.message || 'Login failed.';
     }
   } catch (err) {
     console.error("Request failed", err);
