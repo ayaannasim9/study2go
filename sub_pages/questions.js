@@ -30,11 +30,20 @@ async function loadQuestions() {
 
     questions.forEach(q => {
         const li = document.createElement("li");
-        li.innerHTML = `<strong>${q.title}</strong><p>${q.description}</p>
-        <button onclick="answerQuestion('${q._id}')">Answer</button>`;
+        li.innerHTML = `
+            <strong>${q.title}</strong>
+            <p>${q.description}</p>
+            <button onclick="answerQuestion('${q._id}')">Answer</button>
+            <ul id="answers-${q._id}">
+                ${q.answers.map(answer => `
+                    <li><strong>User ${answer.userId}</strong>: ${answer.text}</li>
+                `).join('')}
+            </ul>
+        `;
         questionsList.appendChild(li);
     });
 }
+
 
 async function answerQuestion(questionId) {
     const text = prompt("Enter your answer:");
