@@ -6,6 +6,7 @@ const authRoutes = require('./routes/auth');  // Import the auth.js routes file
 const timerRoutes = require('./routes/timer');  // Import the new timer.js routes file
 const leaderboardRoute = require('./routes/leaderboard');
 const notesRoute = require("./routes/notes"); // Import notes routes
+const questionsRoutes = require("./routes/questions");
 
 
 dotenv.config(); // Load environment variables
@@ -22,6 +23,7 @@ app.use("/tasks", require("./routes/tasks")); // Task routes
 app.use('/timer', timerRoutes);  // Add this line to use the new timer routes
 app.use('/leaderboard', leaderboardRoute);  // Attach the leaderboard route
 app.use("/notes", notesRoute); // Use the notes route
+app.use("/questions", questionsRoutes);
 
 
 
