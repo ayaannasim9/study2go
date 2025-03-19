@@ -95,42 +95,72 @@ main {
 }
 
 /* Question Title */
-#questions li h3 {
-    font-size: 22px; /* Increased size for the question (e.g., "ok") */
+#questions li strong {
+    font-size: 26px; /* Size for the question title (e.g., "ok") */
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 4px; /* Reduced gap between question header and "Asked by" */
     color: #333;
+    display: block; /* Ensure it takes its own line */
 }
 
 /* Asked by */
-#questions li p {
-    font-size: 12px; /* Kept small as requested */
+#questions li em {
+    font-size: 10px; /* Small size for "Asked by" */
     color: #666;
+    margin-bottom: 10px;
+    display: block; /* Ensure it takes its own line */
+    font-style: italic;
+}
+
+/* Question Description */
+#questions li p {
+    font-size: 14px;
+    color: #333;
     margin-bottom: 10px;
 }
 
-/* Answer */
-#questions li .answer {
+/* Answer Button */
+#questions li button {
+    background-color: #28a745; /* Match the "Post" button style */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+#questions li button:hover {
+    background-color: #218838; /* Darker green on hover */
+}
+
+/* Answers List */
+#questions li ul {
+    list-style: none;
+    margin-left: 0; /* Align with content above */
+}
+
+/* Individual Answer */
+#questions li ul li {
     font-size: 14px;
     color: #333;
-    margin-left: 20px;
-    margin-bottom: 8px;
-    position: relative;
-    padding-left: 20px;
+    padding: 8px 0 8px 10px; /* Added small left padding (10px) for answer text */
+    border-top: 1px solid #eee; /* Light border between answers */
+    margin: 0; /* Remove default margin */
 }
 
-/* Add a bullet-like circle before each answer */
-#questions li .answer::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: #666;
-    font-size: 14px;
+/* First answer doesn't need a top border */
+#questions li ul li:first-child {
+    border-top: none;
 }
 
-/* Styling for specific answer text (like usernames) */
-#questions li .answer strong {
-    color: #28a745; /* Green for usernames */
+/* Styling for usernames in answers */
+#questions li ul li strong {
+    font-size: 14px; /* Match the answer text size (e.g., "okok2:") */
+    font-weight: normal; /* Remove bold to match screenshot */
+    color: #333; /* Match the answer text color */
 }
 
 /* Hover effect for questions */
