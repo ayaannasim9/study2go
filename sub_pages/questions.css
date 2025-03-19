@@ -94,27 +94,32 @@ main {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
 }
 
+/* Header container for question title and "Asked by" */
+#questions li .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px; /* Gap between header and question description */
+}
+
 /* Question Title */
 #questions li strong {
-    font-size: 26px; /* Size for the question title (e.g., "ok") */
+    font-size: 26px; /* Size for the question title (e.g., "i hate this") */
     font-weight: bold;
-    margin-bottom: 4px; /* Reduced gap between question header and "Asked by" */
     color: #333;
-    display: block; /* Ensure it takes its own line */
 }
 
 /* Asked by */
 #questions li em {
     font-size: 10px; /* Small size for "Asked by" */
     color: #666;
-    margin-bottom: 10px;
-    display: block; /* Ensure it takes its own line */
     font-style: italic;
+    text-align: right; /* Ensure right alignment */
 }
 
 /* Question Description */
 #questions li p {
-    font-size: 14px;
+    font-size: 16px; /* Increased size for the question description (e.g., "dhur") */
     color: #333;
     margin-bottom: 10px;
 }
@@ -146,7 +151,7 @@ main {
 #questions li ul li {
     font-size: 14px;
     color: #333;
-    padding: 8px 0 8px 10px; /* Added small left padding (10px) for answer text */
+    padding: 8px 0 8px 10px; /* Small left padding for answer text */
     border-top: 1px solid #eee; /* Light border between answers */
     margin: 0; /* Remove default margin */
 }
