@@ -57,4 +57,19 @@ router.put("/complete/:id", async (req, res) => {
   }
 });
 
+// ✅ Delete Task Route
+router.delete("/delete/:id", async (req, res) => {
+  try {
+      const task = await Task.findByIdAndDelete(req.params.id);
+      if (!task) {
+          return res.status(404).json({ message: "Task not found" });
+      }
+      res.json({ message: "Task deleted successfully" });
+  } catch (err) {
+      console.error("Error deleting task:", err);
+      res.status(500).json({ message: "Server error" });
+  }
+});
+
+
 module.exports = router;

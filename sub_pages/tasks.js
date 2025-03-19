@@ -52,11 +52,21 @@ async function loadTasks() {
       li.innerHTML = `
         ${task.title} ${task.completed ? "(Completed)" : ""}
         ${!task.completed ? `<button class="complete-btn" onclick="completeTask('${task._id}')">Complete</button>` : ""}
+        <button class="delete-btn" onclick="deleteTask('${task._id}')">Delete</button>
       `;
       taskList.appendChild(li);
     });
 }
 
+async function deleteTask(taskId) {
+  const response = await fetch(`/tasks/delete/${taskId}`, { method: "DELETE" });
+
+  if (response.ok) {
+      loadTasks(); // Refresh task list
+  } else {
+      alert("Error deleting task.");
+  }
+}
   
 async function completeTask(taskId) {
     const userId = localStorage.getItem("userId");
