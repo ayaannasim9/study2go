@@ -11,41 +11,6 @@ body {
     color: #333;
 }
 
-/* Header and Navbar (assuming some styles might be in home_page.css) */
-header {
-    background-color: #28a745; /* Green background to match the screenshot */
-    padding: 10px 20px;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo a {
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.navbar ul {
-    list-style: none;
-    display: flex;
-    gap: 20px;
-}
-
-.navbar ul li a {
-    color: white;
-    text-decoration: none;
-    font-size: 16px;
-}
-
-.navbar ul li a:hover {
-    text-decoration: underline;
-}
-
 /* Main content */
 main {
     max-width: 800px;
@@ -110,8 +75,8 @@ main {
 }
 
 #questionsList h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
+    font-size: 24px; /* "All Questions" header size */
+    margin-bottom: 20px;
     color: #333;
 }
 
@@ -121,27 +86,27 @@ main {
 
 /* Individual Question */
 #questions li {
-    border-bottom: 1px solid #eee;
-    padding: 15px 0;
-}
-
-#questions li:last-child {
-    border-bottom: none;
+    background-color: #fff; /* White background for each question box */
+    border: 1px solid #ddd; /* Light border for separation */
+    border-radius: 6px; /* Rounded corners */
+    padding: 15px;
+    margin-bottom: 15px; /* Space between question boxes */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
 }
 
 /* Question Title */
 #questions li h3 {
-    font-size: 16px;
+    font-size: 22px; /* Increased size for the question (e.g., "ok") */
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     color: #333;
 }
 
 /* Asked by */
 #questions li p {
-    font-size: 12px;
+    font-size: 12px; /* Kept small as requested */
     color: #666;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 }
 
 /* Answer */
@@ -149,12 +114,23 @@ main {
     font-size: 14px;
     color: #333;
     margin-left: 20px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+/* Add a bullet-like circle before each answer */
+#questions li .answer::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #666;
+    font-size: 14px;
 }
 
 /* Styling for specific answer text (like usernames) */
 #questions li .answer strong {
-    color: #28a745; /* Green for usernames to match the theme */
+    color: #28a745; /* Green for usernames */
 }
 
 /* Hover effect for questions */
