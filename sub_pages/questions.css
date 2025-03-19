@@ -1,0 +1,163 @@
+/* General reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+/* Header and Navbar (assuming some styles might be in home_page.css) */
+header {
+    background-color: #28a745; /* Green background to match the screenshot */
+    padding: 10px 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.navbar ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Main content */
+main {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* New Question Section */
+#new-question {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+#new-question h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+#questionTitle,
+#questionDescription {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#questionTitle {
+    height: 40px;
+}
+
+#questionDescription {
+    height: 100px;
+    resize: vertical;
+}
+
+#postQuestion {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#postQuestion:hover {
+    background-color: #218838;
+}
+
+/* Questions List Section */
+#questionsList {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#questionsList h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+#questions {
+    list-style: none;
+}
+
+/* Individual Question */
+#questions li {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+#questions li:last-child {
+    border-bottom: none;
+}
+
+/* Question Title */
+#questions li h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Asked by */
+#questions li p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* Answer */
+#questions li .answer {
+    font-size: 14px;
+    color: #333;
+    margin-left: 20px;
+    margin-bottom: 5px;
+}
+
+/* Styling for specific answer text (like usernames) */
+#questions li .answer strong {
+    color: #28a745; /* Green for usernames to match the theme */
+}
+
+/* Hover effect for questions */
+#questions li:hover {
+    background-color: #f9f9f9;
+}
