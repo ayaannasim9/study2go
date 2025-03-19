@@ -5,7 +5,7 @@ document.getElementById("postQuestion").addEventListener("click", async () => {
 
     if (!title || !description) return alert("Please fill in all fields!");
 
-    const response = await fetch("/questions/add", {
+    const response = await fetch("/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId, title, description }),
