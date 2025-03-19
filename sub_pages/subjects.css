@@ -114,3 +114,7 @@ main {
 .note .delete-btn:hover {
     background-color: #da190b; /* Darker red on hover */
 }
+.saved-notes{
+    display: flex;
+    justify-content: center;
+}

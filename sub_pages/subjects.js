@@ -43,8 +43,9 @@ async function saveNote() {
 
     const result = await response.json();
     if (response.ok) {
-        alert("Note saved successfully!");
         fetchNotes();
+        document.querySelector("#note-title").value="";
+        document.querySelector("#note-content").value="";
     } else {
         alert("Error saving note: " + result.message);
     }
@@ -55,7 +56,6 @@ async function deleteNote(noteId) {
     const response = await fetch(`/notes/${noteId}`, { method: "DELETE" });
 
     if (response.ok) {
-        alert("Note deleted successfully!");
         fetchNotes();
     } else {
         alert("Error deleting note.");
