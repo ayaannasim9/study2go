@@ -118,3 +118,10 @@ main {
     display: flex;
     justify-content: center;
 }
+
+.note p {
+    white-space: pre-wrap; /* Preserves line breaks and spaces */
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
