@@ -6,9 +6,16 @@ const Answer = require("../models/Answer");
 // ✅ 1. Get all questions
 router.get("/", async (req, res) => {
     try {
-        const questions = await Question.find().populate("answers");
+        const questions = await Question.find()
+            .populate({
+                path: "answers",
+                populate: { path: "userId", model: "User", select: "username" } // ✅ Ensure correct population
+            })
+            .populate({ path: "userId", model: "User", select: "username" }); // ✅ Ensure correct population
+
         res.json(questions);
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: "Server error" });
     }
 });
@@ -33,12 +40,19 @@ router.post("/", async (req, res) => {
 // ✅ 3. Get a single question by ID
 router.get("/:id", async (req, res) => {
     try {
-        const question = await Question.findById(req.params.id).populate("answers");
+        const question = await Question.findById(req.params.id)
+            .populate({
+                path: "answers",
+                populate: { path: "userId", model: "User", select: "username" } // ✅ Ensure correct population
+            })
+            .populate({ path: "userId", model: "User", select: "username" }); // ✅ Ensure correct population
+
         if (!question) {
             return res.status(404).json({ message: "Question not found" });
         }
         res.json(question);
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: "Error fetching question" });
     }
 });
