@@ -198,6 +198,7 @@ main {
     padding: 8px 0 8px 10px; /* Small left padding for answer text */
     border-top: 1px solid #eee; /* Light border between answers */
     margin: 0; /* Remove default margin */
+    white-space: pre-wrap; /* Preserve line breaks and whitespace */
 }
 
 /* First answer doesn't need a top border */
