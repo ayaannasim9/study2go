@@ -1,18 +1,20 @@
+/* Reset default styles */
 * {
     margin: 0;
     padding: 0;
-    /* box-sizing: border-box; */
+    box-sizing: border-box; /* Ensures consistent sizing */
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f7fa;
+    background-color: #f5f7fa; /* Light background consistent with app */
     color: #333;
     line-height: 1.6;
     margin: 0;
     padding-bottom: 50px;
 }
 
+/* Navbar styling */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -33,10 +35,6 @@ body {
     gap: 1.5rem;
 }
 
-.navbar ul li {
-    position: relative;
-}
-
 .navbar ul li a {
     text-decoration: none;
     color: white;
@@ -48,69 +46,116 @@ body {
     color: #d4edda;
 }
 
-a{
+a {
     color: white;
     text-decoration: none;
 }
-a:link{
-    color:white
-    
-}
-a:visited{
+
+a:link {
     color: white;
 }
-a:hover{
+
+a:visited {
+    color: white;
+}
+
+a:hover {
     color: #d4edda;
 }
 
-
+/* Main content styling */
 main {
     height: 80vh;
-    /* border: black solid; */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
+/* Container for the timer and buttons */
 .container {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Timer container with enhanced styling */
 .timer-container {
-    /* border: solid black; */
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    font-size: 80px;
-    padding: 20px;  /* Add some padding instead of height */
+    background-color: #fff; /* White background for the timer area */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Deeper shadow for depth */
+    border: 3px solid #4caf50; /* Thicker green border */
+    transition: transform 0.2s; /* Smooth hover effect */
 }
 
+.timer-container:hover {
+    transform: translateY(-5px); /* Slight lift on hover */
+}
+
+/* Timer display - Horizontal layout */
 .timer {
     display: flex;
+    flex-direction: row; /* Align hours, minutes, seconds horizontally */
+    font-size: 80px; /* Large font for visibility */
+    font-weight: 700; /* Bold for emphasis */
+    color: #333;
+    background-color: #e8f5e9; /* Light green background */
+    padding: 15px 30px;
+    border-radius: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); /* Inner shadow for depth */
+    margin-bottom: 20px; /* Space below timer */
 }
 
+/* Individual time components */
+.hours, .minutes, .seconds {
+    display: inline-block; /* Ensures they sit side by side */
+}
+
+/* Button container styling */
 .button-container {
+    padding-top: 1vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px; /* Adds space between buttons */
-    margin-top: 10px; /* Reduce space between timer and buttons */
+    gap: 15px; /* Space between buttons */
 }
 
-.button-container button {
-    font-size: 24px;
-    padding: 10px 20px;
-    cursor: pointer;
+/* Individual button wrappers */
+.start, .stop, .reset {
+    display: inline-block; /* Ensures buttons are inline */
 }
-button{
-    background-color: #E0E0E0; 
-    /* background-color: #c8e6c9;  */
-    background-color: #B2DDB3;
-    /* background-color: #868686;  
-    background-color: #e8f5e9; */
-    /* background-color: #a5d6a7; */
-    border-radius: 10%;
+
+/* Button styling */
+.button-container button {
+    font-size: 18px;
+    padding: 12px 25px;
+    cursor: pointer;
+    background-color: #4caf50; /* Green theme color */
+    color: white;
     border: none;
+    border-radius: 8px;
+    font-weight: 600; /* Slightly bold text */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+}
+
+.button-container button:hover {
+    background-color: #45a049; /* Darker green on hover */
+    transform: translateY(-2px); /* Slight lift */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow on hover */
+}
+
+.button-container button:active {
+    background-color: #388e3c; /* Even darker when clicked */
+    transform: translateY(0); /* Reset lift on click */
+    box-shadow: none; /* Remove shadow on click */
+}
+
+/* General button reset */
+button {
+    background-color: inherit;
+    border: none;
+    border-radius: inherit;
 }
