@@ -42,10 +42,10 @@ async function answerQuestion(questionId) {
 
     const userId = localStorage.getItem("userId");
 
-    await fetch("/questions/answer", {
+    await fetch(`/questions/${questionId}/answer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId, questionId, text }),
+        body: JSON.stringify({ userId, text }),
     });
 
     loadQuestions();
