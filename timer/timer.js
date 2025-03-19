@@ -38,7 +38,8 @@ function stopTimer() {
 function resetTimer() {
     running = false;
     cancelAnimationFrame(timer);
-    const timeInSeconds=Math.floor(elapsedTime/1000);
+    // const timeInSeconds=Number((elapsedTime/60000).toPrecision(1)); //this is for two decimal places
+    const timeInSeconds=Math.floor(elapsedTime/60000);
     elapsedTime = 0;
     updateDisplay();
 
