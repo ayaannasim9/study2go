@@ -31,8 +31,10 @@ async function loadQuestions() {
     questions.forEach(q => {
         const li = document.createElement("li");
         li.innerHTML = `
-            <strong>${q.title}</strong> <br>
-            <em>Asked by: ${q.userId && q.userId.username ? q.userId.username : "Unknown User"}</em>
+            <div class="header-container">
+                <strong>${q.title}</strong>
+                <em>Asked by: ${q.userId && q.userId.username ? q.userId.username : "Unknown User"}</em>
+            </div>
             <p>${q.description}</p>
             <button onclick="showAnswerBox('${q._id}')">Answer</button>
             <div id="answer-box-${q._id}" style="display: none; margin-top: 10px;">
@@ -41,7 +43,10 @@ async function loadQuestions() {
             </div>
             <ul id="answers-${q._id}">
                 ${q.answers.map(answer => `
-                    <li><strong>${answer.userId && answer.userId.username ? answer.userId.username : "Unknown User"}:</strong> ${answer.text}</li>
+                    <li>
+                        <div class="answer-username">${answer.userId && answer.userId.username ? answer.userId.username : "Unknown User"}</div>
+                        <div class="answer-text">${answer.text}</div>
+                    </li>
                 `).join('')}
             </ul>
         `;
