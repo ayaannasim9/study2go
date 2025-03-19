@@ -34,7 +34,11 @@ async function loadQuestions() {
             <strong>${q.title}</strong> <br>
             <em>Asked by: ${q.userId && q.userId.username ? q.userId.username : "Unknown User"}</em>
             <p>${q.description}</p>
-            <button onclick="answerQuestion('${q._id}')">Answer</button>
+            <button onclick="showAnswerBox('${q._id}')">Answer</button>
+            <div id="answer-box-${q._id}" style="display: none; margin-top: 10px;">
+                <textarea id="answer-text-${q._id}" rows="3" cols="50" placeholder="Write your answer..."></textarea>
+                <button onclick="submitAnswer('${q._id}')">Submit</button>
+            </div>
             <ul id="answers-${q._id}">
                 ${q.answers.map(answer => `
                     <li><strong>${answer.userId && answer.userId.username ? answer.userId.username : "Unknown User"}:</strong> ${answer.text}</li>
@@ -45,9 +49,14 @@ async function loadQuestions() {
     });
 }
 
-async function answerQuestion(questionId) {
-    const text = prompt("Enter your answer:");
-    if (!text) return;
+function showAnswerBox(questionId) {
+    const answerBox = document.getElementById(`answer-box-${questionId}`);
+    answerBox.style.display = answerBox.style.display === "none" ? "block" : "none";
+}
+
+async function submitAnswer(questionId) {
+    const text = document.getElementById(`answer-text-${questionId}`).value.trim();
+    if (!text) return alert("Answer cannot be empty!");
 
     const userId = localStorage.getItem("userId");
 
@@ -57,7 +66,7 @@ async function answerQuestion(questionId) {
         body: JSON.stringify({ userId, text }),
     });
 
-    loadQuestions();
+    loadQuestions(); // Refresh questions list
 }
 
 loadQuestions(); // Load questions when page loads
