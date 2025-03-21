@@ -1,0 +1,175 @@
+/* Center the calendar container with a clean, modern look */
+#calendar {
+    max-width: 1200px; /* Increased width to stretch the calendar horizontally */
+    margin: 30px auto; /* Center the calendar */
+    padding: 15px; /* Reduced padding to save space */
+    background: #ffffff; /* White background for the calendar */
+    border-radius: 12px; /* Softer rounded corners */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Apple-like font stack */
+}
+
+/* Ensure the FullCalendar takes up the full width of its container */
+.fc {
+    width: 100% !important;
+}
+
+/* Style the calendar header (month title and navigation buttons) */
+.fc-toolbar {
+    margin-bottom: 15px !important; /* Reduced margin to save space */
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important; /* Prevent wrapping */
+}
+
+/* Ensure the toolbar chunks are visible and properly spaced */
+.fc-toolbar-chunk {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important; /* Space between buttons */
+}
+
+/* Style the month title */
+.fc-toolbar-title {
+    font-size: 1.6rem !important; /* Clean, medium-sized title */
+    font-weight: 600 !important; /* Slightly bold for emphasis */
+    color: #1a1a1a !important; /* Dark gray for readability */
+    margin: 0 10px !important; /* Ensure space around the title */
+}
+
+/* Style the navigation buttons (Prev, Next, Today) */
+.fc-button {
+    background-color: #f5f5f5 !important; /* Light gray background to make buttons visible */
+    border: 1px solid #e5e5e5 !important; /* Subtle border for definition */
+    color: #4CAF50 !important; /* Green text to match your theme */
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+    display: inline-block !important; /* Ensure buttons are visible */
+}
+
+.fc-button:hover {
+    background-color: #e5e5e5 !important; /* Slightly darker gray on hover */
+    color: #3d8b40 !important; /* Slightly darker green text on hover */
+}
+
+.fc-button:focus {
+    box-shadow: none !important; /* Remove default focus outline */
+}
+
+.fc-button-primary:not(:disabled):active {
+    background-color: #d5d5d5 !important; /* Even darker gray when clicked */
+}
+
+/* Style the days of the week header */
+.fc-col-header-cell {
+    background-color: #f7f7f7 !important; /* Very light gray background */
+    color: #333 !important; /* Dark text for readability */
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
+    padding: 8px !important;
+    border-bottom: 1px solid #e5e5e5 !important; /* Subtle border */
+    text-transform: uppercase !important; /* Apple-style uppercase days */
+}
+
+/* Style the day cells */
+.fc-daygrid-day {
+    background-color: #ffffff !important; /* White background for each day */
+    border: 1px solid #e5e5e5 !important; /* Very light border for separation */
+}
+
+/* Style the day numbers */
+.fc-daygrid-day-number {
+    color: #1a1a1a !important; /* Dark text for readability */
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    padding: 6px 8px !important;
+    text-decoration: none !important; /* Remove any underline */
+    display: inline-block !important;
+    border-radius: 50% !important; /* Circular background for day numbers */
+    transition: background-color 0.2s ease !important;
+}
+
+/* Highlight today's date */
+.fc-day-today {
+    background-color: #fff !important; /* No background for the cell itself */
+}
+
+.fc-day-today .fc-daygrid-day-number {
+    background-color: #4CAF50 !important; /* Green circle for today */
+    color: #ffffff !important; /* White text for contrast */
+    font-weight: 600 !important;
+}
+
+/* Style the events (tasks) */
+.fc-event {
+    background-color: #4CAF50 !important; /* Green to match your theme */
+    color: #ffffff !important; /* White text for contrast */
+    border: none !important; /* Remove default border */
+    border-radius: 4px !important; /* Slightly rounded corners */
+    padding: 2px 6px !important; /* Compact padding for a clean look */
+    font-size: 0.8rem !important; /* Smaller text for events */
+    font-weight: 500 !important;
+    margin: 2px 4px !important; /* Space between events */
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important; /* Subtle shadow for depth */
+    transition: background-color 0.2s ease !important;
+}
+
+.fc-event:hover {
+    background-color: #45a049 !important; /* Slightly darker green on hover */
+}
+
+/* Hover effect for days */
+.fc-daygrid-day:hover {
+    background-color: rgba(0, 0, 0, 0.02) !important; /* Very subtle hover effect */
+}
+
+/* Reduce the height of day cells to make the calendar more horizontal */
+.fc-daygrid-day-frame {
+    min-height: 90px !important; /* Keep the reduced height */
+}
+
+/* Style the day grid cells for better spacing */
+.fc-daygrid-day-top {
+    padding: 4px 4px 0 !important; /* Space around the day number */
+}
+
+/* Style for past and future days */
+.fc-day-past .fc-daygrid-day-number {
+    color: #999 !important; /* Lighter text for past days */
+}
+
+.fc-day-future .fc-daygrid-day-number {
+    color: #1a1a1a !important; /* Dark text for future days */
+}
+
+/* Ensure the calendar is responsive on smaller screens */
+@media (max-width: 768px) {
+    #calendar {
+        max-width: 100% !important;
+        padding: 10px !important;
+    }
+
+    .fc-toolbar-title {
+        font-size: 1.4rem !important;
+    }
+
+    .fc-button {
+        padding: 3px 6px !important;
+        font-size: 0.9rem !important;
+    }
+
+    .fc-daygrid-day-frame {
+        min-height: 60px !important; /* Even smaller on mobile */
+    }
+
+    .fc-event {
+        font-size: 0.75rem !important;
+        padding: 1px 4px !important;
+    }
+}
