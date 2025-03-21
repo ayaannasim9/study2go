@@ -1,62 +1,93 @@
 loadTasks()
 document.getElementById("addTask").addEventListener("click", async () => {
-    const taskTitle = document.getElementById("taskInput").value;
-    const userId = localStorage.getItem("userId"); // ✅ Get userId
+  const taskTitle = document.getElementById("taskInput").value;
+  const dueDateRaw = document.getElementById("dueDateInput").value; // Get date input
+  const userId = localStorage.getItem("userId");
 
-    if (!taskTitle) return alert("Task cannot be empty!");
-    if (!userId || userId === "undefined") {
-      alert("User ID is missing! Please log in again.");
-      console.error("Missing userId in localStorage");
-      return;
-    }
+  if (!taskTitle) return alert("Task cannot be empty!");
 
-    console.log("Sending task data:", { title: taskTitle, userId }); // Debugging
+  // Convert YYYY-MM-DD to DD/MM/YYYY
+  let dueDateFormatted = "";
+  if (dueDateRaw) {
+      const dateObj = new Date(dueDateRaw);
+      const day = String(dateObj.getDate()).padStart(2, "0");
+      const month = String(dateObj.getMonth() + 1).padStart(2, "0"); 
+      const year = dateObj.getFullYear();
+      dueDateFormatted = `${day}/${month}/${year}`;
+  }
 
-    const response = await fetch("/tasks/add", {
+  const response = await fetch("/tasks/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: taskTitle, userId }) // ✅ Send userId
-    });
+      body: JSON.stringify({ title: taskTitle, userId, dueDate: dueDateRaw }), // Store raw date
+  });
 
-    const data = await response.json();
-    console.log("Task added response:", data); // Debugging
+  const data = await response.json();
 
-    if (response.ok) {
-      loadTasks(); // Refresh task list
-      document.getElementById("taskInput").value = ""; // Clear the input field
-    } else {
-      alert("Error adding task: " + data.message);
-    }
+  if (response.ok) {
+      const taskList = document.getElementById("taskList");
+
+      // ✅ Display Due Date BELOW the task
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div class="task-content">
+            <div class="task-text">${data.title}</div>
+            ${dueDateRaw ? `<div class="due-date">${dueDateFormatted}</div>` : ""}
+        </div>
+        <div class="task-buttons">
+            <button class="complete-btn" onclick="completeTask('${data._id}')">Complete</button>
+            <button class="delete-btn" onclick="deleteTask('${data._id}')">Delete</button>
+        </div>
+    `;
+      taskList.appendChild(li);
+
+      // ✅ Clear inputs after adding task
+      document.getElementById("taskInput").value = "";
+      document.getElementById("dueDateInput").value = "";
+  } else {
+      alert("Error adding task.");
+  }
 });
-
-
 
 
   
 async function loadTasks() {
-    const userId = localStorage.getItem("userId"); // Get logged-in userId
+  const userId = localStorage.getItem("userId");
+  if (!userId) return alert("User not identified!");
 
-    if (!userId) {
-      alert("User not identified!");
-      return;
-    }
+  const response = await fetch(`/tasks?userId=${userId}`);
+  const tasks = await response.json();
 
-    const response = await fetch(`/tasks?userId=${userId}`); // Pass userId as a query param
-    const tasks = await response.json();
+  const taskList = document.getElementById("taskList");
+  taskList.innerHTML = "";
 
-    const taskList = document.getElementById("taskList");
-    taskList.innerHTML = ""; // Clear old tasks
+  tasks.forEach((task) => {
+      const dueDate = task.dueDate ? new Date(task.dueDate) : null;
+      let dueDateText = "";
 
-    tasks.forEach((task) => {
+      if (dueDate) {
+          const day = String(dueDate.getDate()).padStart(2, "0");
+          const month = String(dueDate.getMonth() + 1).padStart(2, "0");
+          const year = dueDate.getFullYear();
+          dueDateText = `<div class="due-date">${day}/${month}/${year}</div>`; // ✅ Subtle styling below task
+      }
+
       const li = document.createElement("li");
       li.innerHTML = `
-        ${task.title} ${task.completed ? "(Completed)" : ""}
-        ${!task.completed ? `<button class="complete-btn" onclick="completeTask('${task._id}')">Complete</button>` : ""}
-        <button class="delete-btn" onclick="deleteTask('${task._id}')">Delete</button>
-      `;
+      <div class="task-content">
+          <div class="task-text">${task.title}</div>
+          ${dueDateText}
+      </div>
+      <div class="task-buttons">
+          ${!task.completed ? `<button class="complete-btn" onclick="completeTask('${task._id}')">Complete</button>` : ""}
+          <button class="delete-btn" onclick="deleteTask('${task._id}')">Delete</button>
+      </div>
+    `;
       taskList.appendChild(li);
-    });
+  });
 }
+
+
 
 async function deleteTask(taskId) {
   const response = await fetch(`/tasks/delete/${taskId}`, { method: "DELETE" });

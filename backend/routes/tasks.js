@@ -8,15 +8,15 @@ const router = express.Router();
 // ✅ Create Task
 router.post("/add", async (req, res) => {
   try {
-    console.log("Received task data:", req.body); // Debugging log
+    const { title, userId, dueDate } = req.body;
+    if (!title || !userId) return res.status(400).json({ message: "Missing title or userId" });
 
-    const { title, userId } = req.body;
-    if (!title || !userId) {
-      console.error("Missing title or userId"); // Debugging log
-      return res.status(400).json({ message: "Missing title or userId" });
-    }
+    const newTask = new Task({
+      userId,
+      title,
+      dueDate: dueDate ? new Date(dueDate) : null, // ✅ Convert to Date object
+    });
 
-    const newTask = new Task({ userId, title });
     await newTask.save();
     res.json(newTask);
   } catch (err) {
@@ -24,6 +24,7 @@ router.post("/add", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
 
 module.exports = router;
 

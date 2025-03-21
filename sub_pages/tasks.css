@@ -69,14 +69,12 @@ h2 {
     background-color: #4CAF50;
     color: white;
     border: none;
-    padding: 5px 15px; /* Adjusted for smaller, neater button */
-    font-size: 0.9em; /* Subtle text size */
+    padding: 5px 10px; /* Slightly increased padding to accommodate text */
+    font-size: 0.8em; /* Reduced font size to fit text better */
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.2s;
     white-space: nowrap; /* Prevents text wrapping */
-    min-width: 0; /* Prevents unnecessary expansion */
-    max-width: fit-content; /* Limits width to content */
 }
 
 .complete-btn:hover {
@@ -88,12 +86,11 @@ h2 {
     background-color: #f44336 !important; /* Red to contrast with Complete button, !important to override conflicts */
     color: white !important; /* Ensure text stays white */
     border: none;
-    padding: 5px 15px; /* Consistent with Complete button */
-    font-size: 0.9em; /* Subtle text size */
+    padding: 5px 10px; /* Slightly increased padding to match Complete button */
+    font-size: 0.8em; /* Reduced font size to fit text better */
     border-radius: 3px; /* Slightly rounded corners */
     cursor: pointer;
     transition: background-color 0.2s; /* Smooth hover effect */
-    align-self: flex-end; /* Right alignment within flex */
     white-space: nowrap; /* Prevents text wrapping */
 }
 
@@ -104,5 +101,31 @@ h2 {
 /* Ensure buttons don’t stretch excessively */
 #taskList li button {
     flex-shrink: 0; /* Prevents buttons from shrinking */
-    max-width: 100px; /* Limits button width for proportionality */
+    max-width: 80px; /* Set a reasonable max-width to prevent overflow */
+}
+
+/* Style for subtle due date below task */
+.due-date {
+    font-size: 0.85em;
+    color: #888; /* Light gray for less emphasis */
+    margin-top: 3px; /* Space below task */
+}
+
+/* Make task items more structured */
+.task-text {
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.task-buttons {
+    display: flex;
+    gap: 5px; /* Reduced gap to save space */
+    flex-shrink: 0; /* Prevent the button container from shrinking too much */
+}
+
+/* Added wrapper for task text and due date */
+.task-content {
+    flex: 1; /* Takes up remaining space */
+    display: flex;
+    flex-direction: column; /* Stack task text and due date vertically */
 }
