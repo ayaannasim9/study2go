@@ -16,9 +16,9 @@ document.getElementById('login-form').addEventListener('submit', async function 
 
     if (response.ok) {
       if (data.user && data.user.id) {
-        localStorage.setItem('userId', data.user.id);  // ✅ Store userId
-        localStorage.setItem('token', data.token);     // ✅ Store JWT token
-        console.log("Stored userId:", localStorage.getItem("userId")); // Debugging log
+        localStorage.setItem('userId', data.user.id);  
+        localStorage.setItem('token', data.token);     
+        console.log("Stored userId:", localStorage.getItem("userId"));
       } else {
         console.error("No userId returned from server");
       }
