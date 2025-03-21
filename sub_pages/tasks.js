@@ -69,13 +69,13 @@ async function loadTasks() {
           const day = String(dueDate.getDate()).padStart(2, "0");
           const month = String(dueDate.getMonth() + 1).padStart(2, "0");
           const year = dueDate.getFullYear();
-          dueDateText = `<div class="due-date">${day}/${month}/${year}</div>`; // ✅ Subtle styling below task
+          dueDateText = `<div class="due-date">${day}/${month}/${year}</div>`; // Subtle styling below task
       }
 
       const li = document.createElement("li");
       li.innerHTML = `
       <div class="task-content">
-          <div class="task-text">${task.title}</div>
+          <div class="task-text">${task.title} ${task.completed ? "(Completed)" : ""}</div>
           ${dueDateText}
       </div>
       <div class="task-buttons">
@@ -86,6 +86,7 @@ async function loadTasks() {
       taskList.appendChild(li);
   });
 }
+
 
 
 
@@ -100,14 +101,21 @@ async function deleteTask(taskId) {
 }
   
 async function completeTask(taskId) {
-    const userId = localStorage.getItem("userId");
+  const userId = localStorage.getItem("userId");
 
-    await fetch(`/tasks/complete/${taskId}`, {
+  // Mark the task as completed in the backend
+  const response = await fetch(`/tasks/complete/${taskId}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId }), // Send userId to verify ownership
-    });
+  });
 
-    loadTasks(); // Refresh task list
+  if (response.ok) {
+      // After completing the task, load and update the task list
+      loadTasks(); // Refresh task list to show updated status
+  } else {
+      alert("Error completing task.");
+  }
 }
+
 
