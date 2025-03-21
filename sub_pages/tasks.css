@@ -65,36 +65,44 @@ h2 {
 }
 
 /* Style the dynamically generated Complete button with class */
-.complete-btn {
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    padding: 5px 10px; /* Slightly increased padding to accommodate text */
-    font-size: 0.8em; /* Reduced font size to fit text better */
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    white-space: nowrap; /* Prevents text wrapping */
+#taskList .complete-btn { /* Increased specificity by including parent */
+    background-color: #4CAF50 !important;
+    color: white !important;
+    border: none !important;
+    padding: 5px !important; /* Consistent padding on all sides */
+    font-size: 0.75em !important; /* Ensure font size applies */
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s !important;
+    white-space: nowrap !important; /* Prevents text wrapping */
+    text-align: center !important; /* Center the text horizontally */
+    display: inline-block !important; /* Ensure button behaves as a block for centering */
+    width: 70px !important; /* Fixed width to match Delete button */
+    line-height: 1 !important; /* Vertically center text */
 }
 
-.complete-btn:hover {
-    background-color: #45a049;
+#taskList .complete-btn:hover {
+    background-color: #45a049 !important;
 }
 
 /* Style the Delete button to match the notes page */
-.delete-btn {
-    background-color: #f44336 !important; /* Red to contrast with Complete button, !important to override conflicts */
+#taskList .delete-btn { /* Increased specificity by including parent */
+    background-color: #f44336 !important; /* Red to contrast with Complete button */
     color: white !important; /* Ensure text stays white */
-    border: none;
-    padding: 5px 10px; /* Slightly increased padding to match Complete button */
-    font-size: 0.8em; /* Reduced font size to fit text better */
-    border-radius: 3px; /* Slightly rounded corners */
-    cursor: pointer;
-    transition: background-color 0.2s; /* Smooth hover effect */
-    white-space: nowrap; /* Prevents text wrapping */
+    border: none !important;
+    padding: 5px !important; /* Consistent padding on all sides */
+    font-size: 0.75em !important; /* Keep font size consistent */
+    border-radius: 3px !important; /* Slightly rounded corners */
+    cursor: pointer !important;
+    transition: background-color 0.2s !important; /* Smooth hover effect */
+    white-space: nowrap !important; /* Prevents text wrapping */
+    text-align: center !important; /* Center the text horizontally */
+    display: inline-block !important; /* Ensure button behaves as a block for centering */
+    width: 70px !important; /* Fixed width to match Complete button */
+    line-height: 1 !important; /* Vertically center text */
 }
 
-.delete-btn:hover {
+#taskList .delete-btn:hover {
     background-color: #da190b !important; /* Darker red on hover */
 }
 
