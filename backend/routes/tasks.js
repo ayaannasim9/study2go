@@ -3,9 +3,7 @@ const Task = require("../models/Task");
 
 const router = express.Router();
 
-// ✅ Create Task
 
-// ✅ Create Task
 router.post("/add", async (req, res) => {
   try {
     const { title, userId, dueDate } = req.body;
@@ -14,7 +12,7 @@ router.post("/add", async (req, res) => {
     const newTask = new Task({
       userId,
       title,
-      dueDate: dueDate ? new Date(dueDate) : null, // ✅ Convert to Date object
+      dueDate: dueDate ? new Date(dueDate) : null, 
     });
 
     await newTask.save();
@@ -29,10 +27,10 @@ router.post("/add", async (req, res) => {
 module.exports = router;
 
 
-// 📌 Get User's Tasks
+
 router.get("/", async (req, res) => {
   try {
-    const userId = req.query.userId; // ✅ Get userId from query params
+    const userId = req.query.userId; 
     if (!userId) return res.status(400).json({ message: "Missing userId" });
 
     const tasks = await Task.find({ userId });
@@ -43,7 +41,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ Mark Task as Completed
+
 router.put("/complete/:id", async (req, res) => {
   try {
     const task = await Task.findById(req.params.id);
@@ -58,7 +56,7 @@ router.put("/complete/:id", async (req, res) => {
   }
 });
 
-// ✅ Delete Task Route
+
 router.delete("/delete/:id", async (req, res) => {
   try {
       const task = await Task.findByIdAndDelete(req.params.id);

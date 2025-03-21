@@ -3,15 +3,15 @@ const router = express.Router();
 const Question = require("../models/Question");
 const Answer = require("../models/Answer");
 
-// ✅ 1. Get all questions
+
 router.get("/", async (req, res) => {
     try {
         const questions = await Question.find()
             .populate({
                 path: "answers",
-                populate: { path: "userId", model: "User", select: "username" } // ✅ Ensure correct population
+                populate: { path: "userId", model: "User", select: "username" } 
             })
-            .populate({ path: "userId", model: "User", select: "username" }); // ✅ Ensure correct population
+            .populate({ path: "userId", model: "User", select: "username" }); 
 
         res.json(questions);
     } catch (err) {
@@ -20,7 +20,7 @@ router.get("/", async (req, res) => {
     }
 });
 
-// ✅ 2. Post a new question
+
 router.post("/", async (req, res) => {
     const { userId, title, description } = req.body;
 
@@ -37,15 +37,15 @@ router.post("/", async (req, res) => {
     }
 });
 
-// ✅ 3. Get a single question by ID
+
 router.get("/:id", async (req, res) => {
     try {
         const question = await Question.findById(req.params.id)
             .populate({
                 path: "answers",
-                populate: { path: "userId", model: "User", select: "username" } // ✅ Ensure correct population
+                populate: { path: "userId", model: "User", select: "username" } 
             })
-            .populate({ path: "userId", model: "User", select: "username" }); // ✅ Ensure correct population
+            .populate({ path: "userId", model: "User", select: "username" });
 
         if (!question) {
             return res.status(404).json({ message: "Question not found" });
@@ -57,7 +57,7 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-// ✅ 4. Answer a question
+
 router.post("/:id/answer", async (req, res) => {
     const { userId, text } = req.body;
     const questionId = req.params.id;

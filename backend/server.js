@@ -12,7 +12,7 @@ const questionsRoutes = require("./routes/questions");
 dotenv.config(); // Load environment variables
 
 const app = express();
-app.use(express.json());  // Make sure you're using express.json() to parse JSON in the body
+app.use(express.json());  
 
 // Serve static files from the 'login' directory
 app.use(express.static(path.join(__dirname, '..', 'login'))); // This makes the 'login' folder accessible to the frontend
@@ -28,8 +28,7 @@ app.use("/questions", questionsRoutes);
 
 
 // Use the authentication routes
-app.use('/auth', authRoutes);  // Now all routes defined in auth.js will be prefixed with '/auth'
-
+app.use('/auth', authRoutes);  
 // Your MongoDB connection
 const mongoURI = process.env.MONGO_URI;
 mongoose.connect(mongoURI)
@@ -38,7 +37,7 @@ mongoose.connect(mongoURI)
 
 // Serve the login page on the root route
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'login', 'index.html'));  // Serve the login page
+  res.sendFile(path.join(__dirname, '..', 'login', 'index.html'));  
 });
 
 //serve the homepage i believe
