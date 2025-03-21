@@ -1,7 +1,7 @@
 loadTasks()
 document.getElementById("addTask").addEventListener("click", async () => {
   const taskTitle = document.getElementById("taskInput").value;
-  const dueDateRaw = document.getElementById("dueDateInput").value; // Get date input
+  const dueDateRaw = document.getElementById("dueDateInput").value; 
   const userId = localStorage.getItem("userId");
 
   if (!taskTitle) return alert("Task cannot be empty!");
@@ -41,7 +41,7 @@ document.getElementById("addTask").addEventListener("click", async () => {
     `;
       taskList.appendChild(li);
 
-      // ✅ Clear inputs after adding task
+      
       document.getElementById("taskInput").value = "";
       document.getElementById("dueDateInput").value = "";
   } else {
@@ -69,7 +69,7 @@ async function loadTasks() {
           const day = String(dueDate.getDate()).padStart(2, "0");
           const month = String(dueDate.getMonth() + 1).padStart(2, "0");
           const year = dueDate.getFullYear();
-          dueDateText = `<div class="due-date">${day}/${month}/${year}</div>`; // Subtle styling below task
+          dueDateText = `<div class="due-date">${day}/${month}/${year}</div>`; 
       }
 
       const li = document.createElement("li");

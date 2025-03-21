@@ -1,7 +1,7 @@
 window.onload = async function() {
     try {
         // Fetch leaderboard data from the backend
-        const response = await fetch('/leaderboard/leaderboard-data');  // Adjusted path to backend route
+        const response = await fetch('/leaderboard/leaderboard-data');  
         if (response.ok) {
             const leaderboardData = await response.json();
             const tableBody = document.querySelector('#leaderboard-table tbody');
