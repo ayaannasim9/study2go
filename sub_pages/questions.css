@@ -104,7 +104,7 @@ main {
 
 /* Question Title */
 #questions li strong {
-    font-size: 26px; /* Size for the question title (e.g., "i hate this") */
+    font-size: 26px; /* Size for the question title  */
     font-weight: bold;
     color: #333;
 }
@@ -114,12 +114,12 @@ main {
     font-size: 10px; /* Small size for "Asked by" */
     color: #666;
     font-style: italic;
-    text-align: right; /* Ensure right alignment */
+    text-align: right; 
 }
 
 /* Question Description */
 #questions li p {
-    font-size: 16px; /* Increased size for the question description (e.g., "dhur") */
+    font-size: 16px; 
     color: #333;
     margin-bottom: 10px;
 }

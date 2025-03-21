@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             .filter(task => task.dueDate) // Only include tasks with due dates
             .map(task => ({
                 title: task.title,
-                start: new Date(task.dueDate).toISOString().split("T")[0], // Format date properly
+                start: new Date(task.dueDate).toISOString().split("T")[0], 
                 id: task._id
             }));
 

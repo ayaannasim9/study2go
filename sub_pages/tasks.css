@@ -1,6 +1,6 @@
 /* Style the task container */
 .task-container {
-    max-width: 600px; /* Keeps it centered and manageable */
+    max-width: 600px; /* Keeps it centered */
     margin: 40px auto; /* Centers the container */
     padding: 20px;
 }

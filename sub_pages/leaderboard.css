@@ -1,7 +1,7 @@
 /* Center the leaderboard container and add some padding */
 .leaderboard-container {
-    max-width: 600px; /* Keeps the table from stretching too wide */
-    margin: 40px auto; /* Centers the table on the page */
+    max-width: 600px; 
+    margin: 40px auto; 
     padding: 20px;
 }
 
@@ -16,14 +16,14 @@
 /* Style the table */
 #leaderboard-table {
     width: 100%;
-    border-collapse: collapse; /* Ensures borders don't double up */
-    background-color: #fff; /* White background for the table */
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border-collapse: collapse; 
+    background-color: #fff; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
 }
 
 /* Style the table header */
 .table-head th {
-    background-color: #4CAF50; /* Matches the green from your navbar */
+    background-color: #4CAF50; 
     color: white;
     padding: 12px 15px;
     text-align: center; /* Keeping headers left-aligned for now */
@@ -35,7 +35,7 @@
     border-bottom: 1px solid #ddd; /* Light gray separator between rows */
 }
 
-/* Style the table cells - Updated to center-align content */
+
 .table-body td {
     padding: 12px 15px;
     text-align: center; /* Changed from left to center */
