@@ -5,6 +5,7 @@ Study2Go is a productivity and learning web application designed to help student
 ---
 
 ## Table of Contents
+
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -18,6 +19,7 @@ Study2Go is a productivity and learning web application designed to help student
 ---
 
 ## Features
+
 - **User Authentication**: Login and account management system.
 - **Study Timer**: Built-in timer to track study sessions.
 - **Dashboard & Pages**: Organized sub-pages for content navigation.
@@ -27,6 +29,7 @@ Study2Go is a productivity and learning web application designed to help student
 ---
 
 ## Tech Stack
+
 - **Frontend:** HTML, CSS, JavaScript
 - **Backend:** Node.js/Express (in `backend/`)
 - **Database:** (likely MongoDB or similar, configure in backend)
@@ -35,6 +38,7 @@ Study2Go is a productivity and learning web application designed to help student
 ---
 
 ## Project Structure
+
 ```
 study2go/
 ├─ backend/        # Backend server logic (Express routes, DB models, APIs)
@@ -51,10 +55,12 @@ study2go/
 ## Getting Started
 
 ### Prerequisites
+
 - [Node.js](https://nodejs.org/) (LTS recommended)
 - A database (e.g., MongoDB) if required by backend
 
 ### Installation
+
 ```bash
 # Clone the repository
 git clone https://github.com/ayaannasim9/study2go.git
@@ -66,20 +72,15 @@ npm install
 ```
 
 ### Running the App
+
 ```bash
 # Start backend server
-npm start
+cd backend
+node server.js
 
 # Access frontend by opening index.html files from home/, login/, or sub_pages/
 ```
-By default the backend should run at `http://localhost:3000`.
+
+By default the backend should run at `http://localhost:5001`.
 
 ---
-
-## Contributing
-Contributions are welcome! Feel free to fork the repo, open issues, and submit pull requests.
-
----
-
-## License
-This project is licensed under the MIT License. See `LICENSE` for details.
